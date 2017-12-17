@@ -30,10 +30,21 @@ Comments:
 -- Helpful comment
 ```
 
+Conditionals:
+```
+fact /= n =/
+  if:
+    n 1 gt,
+      n  n 1 - fact  *
+    else,
+      1
+```
+
 # Objects
 
 Definition (same scope rules as assignment):
 ```
+tree = [size = 32; age = 90] obj
 vec2 /= x y =/ obj:
   x = x
   y = y
@@ -46,7 +57,7 @@ b = 8 a.set-x
 c = [2 +] a.modify-x
 ```
 
-Referencing properties directly:
+Referencing properties directly (`self` implied):
 ```
 vec2 /= x y =/ obj:
   x = x
@@ -57,8 +68,7 @@ vec2 /= x y =/ obj:
     [x y] arr [z =/ z z *] map sum
 ```
 
-
-Referencing properties through `self` keyword:
+Referencing properties through `self` keyword (`self` only usable when declared as a method parameter):
 ```
 vec2 /= x y =/ obj:
   x = x
@@ -125,6 +135,59 @@ translated = points
 ## Property namespaces
 
 _One global namespace, so be specific when overloading core methods_
+
+# Collections
+
+Arrays:
+```
+my-array = [1 2 3] arr
+my-other-array = arr:
+  1 2 +
+  2 8 *
+  3 2 /
+```
+
+Dictionaries:
+```
+words = ["ok", 8; "the", 400] dict
+numbers = dict:
+  1, obj:
+    even? = false
+  2, obj:
+    even? = true
+```
+
+Lazy iterators (with splat):
+```
+fib /= a b =/
+ next = a b +
+ [next  b next fib splat] iter
+```
+
+# Exceptions
+
+_?_
+
+# Advanced methods
+
+Optional parameters (`obj` not needed, strictly evaluated):
+```
+paint /= x y opt =/
+  opt &= optional:
+    color = blue
+```
+
+## Named parameters
+
+_Maybe not needed, overloads can cause conflicts_
+
+## Method guards
+
+_Maybe not required_
+
+## Parameter destructuring
+
+_Too weak, difficult to extend, not supported_
 
 ***
 
