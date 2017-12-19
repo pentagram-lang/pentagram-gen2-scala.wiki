@@ -9,6 +9,11 @@ Assignment:
 x = 1
 ```
 
+Modification:
+```
+y &= 8 +
+```
+
 Methods:
 ```
 plus /= x y =/
@@ -92,6 +97,11 @@ vec2 /= x y =/ obj:
     x other.x +  y other.y +  vec2
 ```
 
+Nested assignment (creates new copies of each level):
+```
+a.b.c = 8
+```
+
 ## Automatic properties and methods
 
 Automatic properties:
@@ -163,6 +173,67 @@ fib /= a b =/
  next = a b +
  [next  b next fib splat] iter
 ```
+# Modules
+
+Import a link to a module:
+```
+math %= modules.core.math
+```
+
+Import a link to a module using a default name binding:
+```
+%= modules.core.math
+```
+
+Import a link to a specific property or method:
+```
+%= modules.core.math.pi
+%= modules.core.math.cos
+```
+
+Import & export a copy of a module:
+```
+math = modules.core.math
+```
+
+Override an imported (linked) method:
+```
+math.cos /= n =/
+  n.real math.cos  n.imaginary math.cosh  *
+  math.i  n.real sin  n.imaginary math.sinh  * *
+  -
+```
+
+Export a property or method:
+```
+squared /= dup *
+zero = 0
+```
+
+Hide an export by default:
+```
+-hidden-x = 1
+-hidden-f /= y =/ hidden-x y +
+```
+
+Use a hidden export:
+```
+z = m.-hidden-x 2 *
+```
+
+Import links to all names directly (can't be used to create properties/methods):
+```
+* %= modules.core.math.*
+```
+
+Import from a local-project module (from root):
+```
+%= local.shell
+```
+
+## Top-level effects
+
+_Not allowed, because all property values are determined at compile-time_
 
 # Exceptions
 
