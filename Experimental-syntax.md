@@ -126,6 +126,24 @@ my-math = obj:
   /= math.+
 ```
 
+## Point-free accessors
+
+Basic point-free properties and methods:
+```
+a .x  b.y  *  .z
+3  x first  .f
+```
+
+Nested accessors:
+```
+a b * .z.y.x
+```
+
+Setter and modifier accessors:
+```
+mod /= 3 swap .set-x  [4 +] swap .modify-y
+```
+
 ## Inheritance
 
 _Not supported (use automatic properties and methods instead)_
