@@ -210,6 +210,13 @@ my-other-array = arr:
   3 2 /
 ```
 
+Options:
+```
+x = 7 opt
+y = opt-none
+z = [x y] arr flat
+```
+
 Dictionaries:
 ```
 words = ["ok", 8; "the", 400] dict
