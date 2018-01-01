@@ -311,24 +311,24 @@ Lazy iterators (with splat):
 ```
 fib /= a b =/
  next = a b +
- [next  b next fib splat] iter
+ [next  b next fib ..] iter
 ```
 # Modules
 
 Import a link to a module:
 ```
-math %= modules.core.math
+math += modules.core.math
 ```
 
 Import a link to a module using a default name binding:
 ```
-%= modules.core.math
++= modules.core.math
 ```
 
 Import a link to a specific property or method:
 ```
-%= modules.core.math.pi
-%= modules.core.math.cos
++= modules.core.math.pi
++= modules.core.math.cos
 ```
 
 Import & export a copy of a module:
@@ -363,12 +363,12 @@ z = m.-hidden-x 2 *
 
 Import links to all names directly (can't be used to create properties/methods):
 ```
-* %= modules.core.math.*
+.. += modules.core.math..
 ```
 
 Import from a local-project module (from root):
 ```
-%= local.shell
++= local.shell
 ```
 
 ## Top-level effects
