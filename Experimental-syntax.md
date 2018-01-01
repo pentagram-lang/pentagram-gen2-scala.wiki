@@ -173,11 +173,11 @@ vec2 /= x y =/ obj:
   y = y
   magnitude /=
     x x * y y * + sqrt
-  magnitude2 /=
-    [x y] arr [z =/ z z *] map sum
+  scale /= k =/
+    k x *  k y *  vec2
 ```
 
-Referencing properties through `self` keyword (`self` only usable when declared as a method parameter):
+Referencing properties through `self` keyword (`self` only usable when declared as a method parameter, pulls all "local methods" out of current scope, `self.` now required):
 ```
 vec2 /= x y =/ obj:
   x = x
