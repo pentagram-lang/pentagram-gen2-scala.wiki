@@ -177,7 +177,7 @@ vec2 /= x y =/ obj:
     k x *  k y *  vec2
 ```
 
-Referencing properties through `self` keyword (`self` only usable when declared as a method parameter, pulls all "local methods" out of current scope, `self.` now required):
+Referencing properties through `self` keyword (`self` only usable when declared as a method parameter):
 ```
 vec2 /= x y =/ obj:
   x = x
@@ -187,6 +187,17 @@ vec2 /= x y =/ obj:
   scale /= k self =/
     self.x = k self.x *
     self.y = k self.y *
+    self
+```
+
+When `self` is used, existing references can stay (changed automatically by `tacit format`):
+```
+vec2 /= x y =/ obj:
+  x = x
+  y = y
+  swap /= self =/
+    self.x = y
+    self.y = x
     self
 ```
 
