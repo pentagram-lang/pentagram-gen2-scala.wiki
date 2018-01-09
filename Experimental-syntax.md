@@ -311,7 +311,7 @@ Lazy iterators (with splat):
 ```
 fib /= a b =/
  next = a b +
- [next  b next fib ..] iter
+ [next  b next fib .splat] iter
 ```
 # Modules
 
@@ -363,7 +363,7 @@ z = m.-hidden-x 2 *
 
 Import links to all names directly (can't be used to create properties/methods):
 ```
-.. += modules.core.math..
+++= modules.core.math
 ```
 
 Import from a local-project module (from root):
@@ -403,7 +403,7 @@ _Maybe not required_
 Tuples can be assigned to variables:
 ```
 d m = 9 4 div-mod
-x y = vec.points ..
+x y = vec.points.splat
 ```
 
 _Other forms too weak, difficult to extend, not supported_
