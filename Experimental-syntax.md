@@ -331,12 +331,19 @@ Import a link to a specific property or method:
 += modules.core.math.cos
 ```
 
-Import & export a copy of a module:
+Import & export a link to a module:
 ```
-math = modules.core.math
+core-math += modules.core.math
+/= core-math
 ```
 
-Override an imported (linked) method:
+Import & export a link to a method:
+```
+++= modules.core.math
+/= sin
+```
+
+Overload an imported (linked) method (`.` required):
 ```
 math.cos /= n =/
   n.real math.cos  n.imaginary math.cosh  *
